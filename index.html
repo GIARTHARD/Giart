@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIART HARD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: black;
+    overflow-x: hidden;
+}
+
+/* ===== PRANK SCREEN ===== */
+#hackScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: #00ff9f;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+}
+
+.glitch {
+    font-size: 2rem;
+    animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(2px,0); }
+    50% { transform: translate(-2px,2px); }
+    100% { transform: translate(2px,-2px); }
+}
+
+/* BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #0f2027, #000000 80%);
+    z-index: -1;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 15px 40px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: white;
+    cursor: pointer;
+}
+
+/* SECTION */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    width: 260px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 ЗВУКИ -->
+<audio id="scarySound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b6bb0.mp3">
+</audio>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b6b42.mp3">
+</audio>
+
+<audio id="clickSound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_click.mp3">
+</audio>
+
+<audio id="scrollSound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_scroll.mp3">
+</audio>
+
+<!-- 💀 ПРАНК -->
+<div id="hackScreen">
+    <div class="glitch">⚠ ДОСТУП ПОЛУЧЕН</div>
+    <p>Подключение к устройству...</p>
+    <p>Скачивание данных...</p>
+    <p style="color:red;">ВЫ ВЗЛОМАНЫ</p>
+</div>
+
+<!-- ОСНОВНОЙ САЙТ -->
+<section class="hero">
+    <h1>🚀 GIART HARD</h1>
+    <p>Создаём будущее цифрового рынка</p>
+    <button class="btn" onclick="scrollToSection()">Узнать больше</button>
+</section>
+
+<section class="section" id="about">
+    <h2>О проекте</h2>
+    <p>Это была шутка 😄 Добро пожаловать на реальный сайт проекта!</p>
+</section>
+
+<section class="section">
+    <h2>🔥 Что планируется</h2>
+    <p>
+        🎮 Более 200 игр<br>
+        💳 Донат и аккаунты<br>
+        💰 Внутриигровые предметы<br>
+        🔒 Безопасные сделки
+    </p>
+</section>
+
+<section class="section">
+    <h2>🛒 Возможности</h2>
+    <div class="cards">
+        <div class="card">🎮 Игры</div>
+        <div class="card">💎 Скины</div>
+        <div class="card">💳 Пополнение</div>
+    </div>
+</section>
+
+<footer>
+© 2026 GIART HARD
+</footer>
+
+<script>
+// 💀 старт пранка
+window.onload = () => {
+    const scary = document.getElementById("scarySound");
+    scary.play();
+
+    setTimeout(() => {
+        document.getElementById("hackScreen").style.display = "none";
+        document.querySelector(".hero").style.display = "flex";
+
+        document.getElementById("bgMusic").play();
+    }, 4000);
+};
+
+// 🔊 клики
+document.addEventListener("click", () => {
+    document.getElementById("clickSound").play();
+});
+
+// 🔊 скролл
+window.addEventListener("scroll", () => {
+    document.getElementById("scrollSound").play();
+});
+
+function scrollToSection() {
+    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
